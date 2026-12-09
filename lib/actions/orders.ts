@@ -225,6 +225,15 @@ export async function submitDesignOrder(
     .single();
 
   if (orderError || !order) {
+    // Diagnostics remain in server logs. Never expose credentials or SQL details
+    // to the customer-facing response.
+    console.error('Order insert failed:', {
+      code: orderError?.code,
+      message: orderError?.message,
+      details: orderError?.details,
+      hint: orderError?.hint,
+      status: (orderError as unknown as { status?: number } | null)?.status,
+    });
     return { ok: false, error: 'Could not create the order. Please try again.' };
   }
 
