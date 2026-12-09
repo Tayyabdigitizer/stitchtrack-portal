@@ -731,4 +731,10 @@ export async function requestRevision(
     orderNumber: order.order_number,
     customerName: order.customer_name,
     customerEmail: order.customer_email,
-    roundNumber: next
+    roundNumber: nextRound,
+    reason: reasonClean,
+  }).catch(() => {});
+
+  revalidatePath('/track');
+  return { ok: true };
+}
