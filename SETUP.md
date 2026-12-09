@@ -4,19 +4,21 @@ Embroidery Digitizing & Vector Tracing Order Management App.
 
 ## Environment Variables
 
-These are optional app settings. The Supabase variables are pre-configured and
-should not be changed. Add the email variables (to your host's environment
-settings) to enable notifications:
+Set these in Vercel → Project → Settings → Environment Variables. The server
+uses the current Supabase secret key first and retains the legacy service-role
+key as a compatibility fallback.
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Pre-configured | Supabase project URL. |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Pre-configured | Public anon key. |
-| `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` | Pre-configured (server-side only) | Secure server access to database and storage. Never exposed to the browser. |
-| `RESEND_API_KEY` | Optional | API key from resend.com. Without it, all email features silently skip sending — the app still works and saves everything. |
-| `ADMIN_NOTIFICATION_EMAIL` | Optional (needed with Resend) | Inbox that receives admin alerts (new orders, payment proofs, revisions, completions). |
-| `SENDER_EMAIL` | Optional (needed with Resend) | Verified "from" address, e.g. `StitchTrack <notifications@yourdomain.com>`. Must be a domain verified in your Resend account. |
-| `NEXT_PUBLIC_APP_URL` | Optional | Public URL of this app (e.g. `https://yourdomain.com`) used in tracking links inside emails. Defaults to localhost in development. |
+| `SUPABASE_URL` | Yes | Exact Supabase Project URL for server actions. |
+| `SUPABASE_SECRET_KEY` | Recommended | Current `sb_secret_...` key; server-side only. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Legacy fallback | Legacy JWT service-role key; server-side only. Do not put either secret in a `NEXT_PUBLIC_` variable or commit it to GitHub. |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL fallback | Public project URL fallback if `SUPABASE_URL` is not set. |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Not required by current server actions | A browser-safe publishable/anon key is only needed if browser-side Supabase calls are added later. Never put a secret key here. |
+| `RESEND_API_KEY` | Optional | API key from resend.com. Without it, email notifications are skipped; orders still save. |
+| `ADMIN_NOTIFICATION_EMAIL` | Optional (with Resend) | Inbox that receives admin alerts (new orders, payment proofs, revisions, completions). |
+| `SENDER_EMAIL` | Optional (with Resend) | Verified "from" address, e.g. `StitchTrack <notifications@yourdomain.com>`. Must be a domain verified in your Resend account. |
+| `NEXT_PUBLIC_APP_URL` | Optional | Public URL of this app used in tracking links inside emails. |
 
 ### Enabling email notifications
 
